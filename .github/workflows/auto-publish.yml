@@ -1,0 +1,10 @@
+name: auto-publish
+on:
+  schedule: [{ cron: "*/5 * * * *" }]
+  workflow_dispatch:
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call the publish sweep (does nothing unless Auto-publish is on)
+        run: curl -fsS -m 25 -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" "${{ secrets.SITE_URL }}/api/public/publish/process?fast=1"
